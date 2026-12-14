@@ -133,9 +133,10 @@ const {headline, about, roles, reviewedAt, metrics, baselines, cases} = JSON.par
 const metricSections = Object.fromEntries(
   Object.entries(metrics).map(([id, value]) => [`metric-${id}`, esc(value)]),
 )
+const inlineCases = new Set(["maia", "cuda-thesis", "qutrit"])
 const caseSections = Object.fromEntries(
   cases.map(({id, title, shortTitle, href}) => [
-    `case-${id}`, `[${esc(id === "cuda-thesis" || id === "qutrit" ? shortTitle : title)}](${new URL(href, PORTFOLIO)})`,
+    `case-${id}`, `[${esc(inlineCases.has(id) ? shortTitle : title)}](${new URL(href, PORTFOLIO)})`,
   ]),
 )
 

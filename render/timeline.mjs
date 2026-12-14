@@ -24,11 +24,8 @@ function ease(x) {
 }
 
 export const BOOT_LOG = [
-  "> maIA: enterprise AI portal",
-  "> footfall: probabilistic forecasts",
-  "> compliance: source-grounded review",
-  "> prescience: valuation and risk",
-  "> core online.",
+  "> Booting terminal",
+  "> Core online",
 ].join("\n")
 
 export function paramsAt(frame) {
@@ -52,7 +49,7 @@ export function paramsAt(frame) {
     ringPhases: [1, 2, 3].map(k => u * TAU * k),
     // Frame-indexed, never clock-indexed; wrapped so it is periodic in FRAMES
     grainSeed: (grainFrame * 9301 + 49297) % 233280,
-    // Types out over the first half, then holds
-    bootChars: Math.min(BOOT_LOG.length, Math.round(BOOT_LOG.length * Math.min(1, u * 2.2))),
+    // Finish in the first quarter so the complete log has a long reading hold.
+    bootChars: Math.round(BOOT_LOG.length * Math.max(0, Math.min(1, u * 4))),
   }
 }

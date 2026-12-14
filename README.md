@@ -16,6 +16,9 @@ B.Sc. in Physics, Universidad de Chile · Santiago, Chile
 
 </div>
 
+**Featured case:** <!-- BEGIN:case-maia -->[maIA](https://jose.cerberus.cl/work/maia/)<!-- END:case-maia -->. With Polars, median (p50) latency for concurrent BI sessions fell from **<!-- BEGIN:baseline-bi -->29.6 s<!-- END:baseline-bi --> to <!-- BEGIN:metric-bi -->57.7 ms<!-- END:metric-bi -->**.
+I led post-handoff delivery of Mallplaza’s enterprise AI portal and isolated agent services on Cloud Run.
+
 ---
 
 ```console
@@ -35,11 +38,6 @@ I build production AI platforms for retail and financial services. I started in 
 ---
 
 ## Selected work
-
-### <!-- BEGIN:case-maia -->[How did we cut concurrent BI latency inside an AI portal?](https://jose.cerberus.cl/work/maia/)<!-- END:case-maia -->
-
-I led post-handoff delivery of Mallplaza’s enterprise AI portal and isolated agent services on
-Cloud Run. With Polars, p50 latency for concurrent BI sessions fell from **<!-- BEGIN:baseline-bi -->29.6 s<!-- END:baseline-bi --> to <!-- BEGIN:metric-bi -->57.7 ms<!-- END:metric-bi -->**.
 
 ### <!-- BEGIN:case-forecasting -->[How do footfall forecasts become useful alerts?](https://jose.cerberus.cl/work/forecasting/)<!-- END:case-forecasting -->
 
@@ -184,7 +182,7 @@ above in orbit. Static by construction, data baked from the API at deploy time.
 with a CRT desktop, a 3D desk view and a [plain-text edition](https://jose.cerberus.cl/?plain=1).
 
 <!-- BEGIN:footer -->
-<sub>Regenerated Dec 14, 2026, 12:19 p.m. · Santiago, Chile · every panel on this page is produced by a workflow in this repository</sub>
+<sub>Regenerated Dec 14, 2026, 1:03 p.m. · Santiago, Chile · every panel on this page is produced by a workflow in this repository</sub>
 <!-- END:footer -->
 
 </div>

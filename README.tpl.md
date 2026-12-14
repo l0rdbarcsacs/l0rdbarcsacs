@@ -16,6 +16,9 @@ B.Sc. in Physics, Universidad de Chile · Santiago, Chile
 
 </div>
 
+**Featured case:** <!-- BEGIN:case-maia --><!-- END:case-maia -->. With Polars, median (p50) latency for concurrent BI sessions fell from **<!-- BEGIN:baseline-bi --><!-- END:baseline-bi --> to <!-- BEGIN:metric-bi --><!-- END:metric-bi -->**.
+I led post-handoff delivery of Mallplaza’s enterprise AI portal and isolated agent services on Cloud Run.
+
 ---
 
 ```console
@@ -34,11 +37,6 @@ $ whoami
 ---
 
 ## Selected work
-
-### <!-- BEGIN:case-maia --><!-- END:case-maia -->
-
-I led post-handoff delivery of Mallplaza’s enterprise AI portal and isolated agent services on
-Cloud Run. With Polars, p50 latency for concurrent BI sessions fell from **<!-- BEGIN:baseline-bi --><!-- END:baseline-bi --> to <!-- BEGIN:metric-bi --><!-- END:metric-bi -->**.
 
 ### <!-- BEGIN:case-forecasting --><!-- END:case-forecasting -->
 
