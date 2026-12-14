@@ -24,11 +24,11 @@ function ease(x) {
 }
 
 export const BOOT_LOG = [
-  "> cerberus-os v2026.7 // public terminal",
-  "> mounting /dev/inference ... ok",
-  "> loading ensemble: lstm · kalman · ou · tft",
-  "> gpu: rtx 3070 · cuda 13 · 8gb vram",
-  "> latency budget 15ms ... within tolerance",
+  "> cerberus-os // public terminal",
+  "> loading agents: google adk · vertex ai",
+  "> footfall: bigquery · lightgbm · p10-p90",
+  "> geospatial: h3 · postgis",
+  "> market state: rust · cuda · spacetimedb",
   "> core online.",
 ].join("\n")
 

@@ -3,13 +3,14 @@
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/hero/v2/hero-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero/v2/hero-dark.webp">
-  <img alt="CERBERUS // PUBLIC TERMINAL — José Ignacio Concha Araya, AI Engineer & Tech Lead" src="assets/hero/v2/hero-static.png" width="100%">
+  <img alt="CERBERUS // PUBLIC TERMINAL — José Ignacio Concha Araya, AI Engineer & Systems Architect" src="assets/hero/v2/hero-static.png" width="100%">
 </picture>
 
-**AI Engineer at Mallplaza** · CTO [@Cerberus Soluciones](https://cerberus.cl)<br>
-B.Sc. Physics, Universidad de Chile · Santiago, Chile
+**AI Engineer & Systems Architect**<br>
+AI Engineer at Mallplaza · Co-founder & CTO at [Cerberus Soluciones](https://cerberus.cl)<br>
+B.Sc. in Physics, Universidad de Chile · Santiago, Chile
 
-`~15 ms` GPU inference · `84` instruments traded · `97` MCP tools · <!-- BEGIN:commits --><!-- END:commits --> commits/year
+`35+` production AI agents · `2.19B` rows used for forecasting · <!-- BEGIN:commits --><!-- END:commits --> GitHub contributions/year
 
 [**Portfolio** ▸ jose.cerberus.cl](https://jose.cerberus.cl) · [**CV** ▸ PDF](https://l0rdbarcsacs.github.io/cv/Jose_Ignacio_Concha_Araya_CV.pdf) · [**Company** ▸ cerberus.cl](https://cerberus.cl) · [**LinkedIn** ▸ jose-ignacio-concha-araya](https://www.linkedin.com/in/jose-ignacio-concha-araya/)
 
@@ -21,61 +22,73 @@ B.Sc. Physics, Universidad de Chile · Santiago, Chile
 $ whoami
 ```
 
-I build **AI systems that survive contact with production** — not demos. At Mallplaza I build
-retail analytics and internal agent workflows with human handoff. At Cerberus Soluciones I ship
-a multi-tenant market platform with 67 MCP tools, a Chilean regulatory warehouse with 2.25M
-IFRS rows and 97 MCP tools, and a Rust market engine tracking 84 instruments at one-second
-resolution. Physicist by training, systems engineer by trade: I lead the team, design the
-architecture, and write the production code.
+At **Mallplaza**, I build AI tools for teams across **37 shopping centers in Chile, Peru and Colombia**.
+I work on visitor forecasts, document review and the AI portal that teams use to query their data.
+Since August 2026, I’ve also built geospatial models for 657 assets across four countries.
 
-Most of my work lives in private repositories. The panels below are generated daily from the
-GitHub API and include that private activity in aggregate — the code stays closed, the volume
-doesn't.
+At **Cerberus Soluciones**, I work on a different question: what can a system establish from
+the data it has? A portfolio valuation should flag a missing price. A regulatory answer should
+point to a source the reviewer can open.
+
+I started in computational physics, simulating quantum systems with CUDA. My thesis received
+the Faculty of Sciences’ Best Final Project award. I still publish reproducible experiments in
+[Qutrit Open Problems](https://github.com/l0rdbarcsacs/qutrit-open-problems).
 
 ---
 
-## Systems I've shipped
+## Selected systems
 
 <table>
 <tr><td width="50%" valign="top">
 
-### Cerberus Prescience
-Multi-tenant market OS: a FIFO position book, per-leg valuation, market planes for macro,
-breadth, sectors and systemic risk, and GPU forecasts with gamma exposure and risk-neutral
-densities. **59 API routes · 67 MCP tools · 172 test modules**. Cold data ships with its
-`basis_status` and reason, never a fabricated value.
+### Mallplaza · Footfall forecasts
+I used LightGBM to forecast visitor counts across the 10th to 90th percentiles. The flagship
+forecast reached **9.49% WAPE**. The false-alert rate fell **from 54% to 5.2%**.
 
-`Python` `FastAPI` `TimescaleDB` `Chronos-2` `Astro 7` `MCP`
+`BigQuery` `LightGBM` `Python`
 
 </td><td width="50%" valign="top">
 
-### Cerberus Compliance
-Chilean regulatory warehouse over CMF filings, IFRS statements, SII data and OFAC/UN/EU
-sanctions. **22,935 essential facts · 2.25M IFRS rows · 97 MCP tools**. Telar answers
-cite-or-refuse: when the corpus does not support a claim, it says so instead of guessing.
-Ships as REST /v1, a typed Python SDK and an MCP server.
+### Mallplaza · AI portal
+I led delivery after handoff, isolating agent services on Cloud Run. Moving analytics to Polars
+cut median BI session latency under concurrent load **from 29.6 s to 57.7 ms**.
 
-`Python` `FastAPI` `pgvector` `Qdrant` `Celery` `LangGraph`
+`Google ADK` `Cloud Run` `PostgreSQL 18` `Polars`
 
 </td></tr>
 <tr><td width="50%" valign="top">
 
-### Market-State Engine
-A Rust scraper publishes **84 Chilean and international instruments every second** to
-SpacetimeDB; a shared LSTM trains on `burn-cuda` and blends with Kalman, Ornstein-Uhlenbeck and
-regime heuristics. Nowcasts a 300-second horizon and stops there — signals, not trades.
+### [Cerberus Prescience](https://jose.cerberus.cl/work/prescience/)
+I built GPU inference and helped design the valuation API. Each price carries a timestamp and
+status. A partial valuation lists the positions it excludes rather than counting them as zero.
 
-`Rust` `burn-cuda` `SpacetimeDB` `Astro 5` `LSTM`
+`Python` `FastAPI` `TimescaleDB` `Chronos-2` `MCP`
 
 </td><td width="50%" valign="top">
 
-### Agent Foundry
-One `company.yaml` declares roles, tools and escalation paths; the pipeline builds, evaluates
-and deploys an ADK agent tree to Vertex AI Agent Runtime. Its first deployment, HAL 9000-CS,
-orchestrates **9 specialists over a 1,265-document corpus**, with a deterministic protocol
-auditor that uses no LLM and no network.
+### [Cerberus Compliance](https://jose.cerberus.cl/work/compliance/)
+I designed five specialist reviewers for Chilean financial regulation, then helped build a
+copilot that checks citations and declines unsupported answers.
+The [Python SDK](https://pypi.org/project/cerberus-compliance/) checks for API drift against OpenAPI.
 
-`google-adk` `Vertex AI` `A2A` `BigQuery` `Python`
+`Python` `FastAPI` `pgvector` `Qdrant` `LangGraph`
+
+</td></tr>
+<tr><td width="50%" valign="top">
+
+### [Market-State Engine](https://jose.cerberus.cl/work/market-state/)
+Our prototype tracks **84 instruments**. A GPU-backed LSTM and statistical filters produce a
+dashboard nowcast. The system does not generate trading signals or place orders.
+
+`Rust` `burn-cuda` `SpacetimeDB` `Astro` `LSTM`
+
+</td><td width="50%" valign="top">
+
+### Mallplaza · Document review
+I built six workflows for contracts, bids and CAD files. The construction auditor covers
+**4,690 requirements** and passed all 20 evaluation cases without inventing a citation.
+
+`Vertex AI` `Google Cloud` `Document AI`
 
 </td></tr>
 </table>
@@ -138,7 +151,7 @@ flowchart TD
 
 ## The rig
 
-Everything above is built, trained and benchmarked on hardware I own and tune myself.
+I use these machines for local development, model serving and GPU experiments.
 
 | Node | Spec | Role |
 |---|---|---|
@@ -169,8 +182,8 @@ the contribution calendar extruded into a city, the language distribution, and t
 above in orbit. Static by construction, data baked from the API at deploy time.
 [Source](https://github.com/l0rdbarcsacs/l0rdbarcsacs.github.io).
 
-**[▸ jose.cerberus.cl](https://jose.cerberus.cl)** — a CRT-mainframe WebOS in Astro and raw
-WebGL2: a living neural-network background, fourteen desktop apps, and a plain-text mode.
+**[▸ jose.cerberus.cl](https://jose.cerberus.cl)** — my portfolio on an interactive IBM PC,
+with a CRT desktop, a 3D desk view and a [plain-text edition](https://jose.cerberus.cl/?plain=1).
 
 <!-- BEGIN:footer -->
 <!-- END:footer -->
