@@ -1,18 +1,18 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero/v2/hero-light.webp">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/v2/hero-dark.webp">
-  <img alt="CERBERUS // PUBLIC TERMINAL — José Ignacio Concha Araya, AI Engineer & Systems Architect" src="assets/hero/v2/hero-static.png" width="100%">
-</picture>
+<a href="https://jose.cerberus.cl">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero/v2/hero-light.webp">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero/v2/hero-dark.webp">
+    <img alt="CERBERUS // PUBLIC TERMINAL — José Ignacio Concha Araya’s portfolio" src="assets/hero/v2/hero-static.png" width="100%">
+  </picture>
+</a>
 
-**AI Engineer & Systems Architect**<br>
-AI Engineer at Mallplaza · Co-founder & CTO at [Cerberus Soluciones](https://cerberus.cl)<br>
+**<!-- BEGIN:headline -->AI Engineer &amp; Systems Architect<!-- END:headline -->**<br>
+<!-- BEGIN:role-primary -->AI Engineer at Mallplaza<!-- END:role-primary --> · <!-- BEGIN:role-parallel -->Co-founder &amp; CTO at Cerberus Soluciones<!-- END:role-parallel --><br>
 B.Sc. in Physics, Universidad de Chile · Santiago, Chile
 
-`35+` production AI agents · `2.19B` rows used for forecasting · <!-- BEGIN:commits -->5.5k<!-- END:commits --> GitHub contributions/year
-
-[**Portfolio** ▸ jose.cerberus.cl](https://jose.cerberus.cl) · [**CV** ▸ PDF](https://l0rdbarcsacs.github.io/cv/Jose_Ignacio_Concha_Araya_CV.pdf) · [**Company** ▸ cerberus.cl](https://cerberus.cl) · [**LinkedIn** ▸ jose-ignacio-concha-araya](https://www.linkedin.com/in/jose-ignacio-concha-araya/)
+[**Portfolio**](https://jose.cerberus.cl) · [**ATS CV (PDF)**](https://jose.cerberus.cl/cv/jose-concha-cv-en.pdf) · [**LinkedIn**](https://www.linkedin.com/in/jose-ignacio-concha-araya/)
 
 </div>
 
@@ -22,78 +22,49 @@ B.Sc. in Physics, Universidad de Chile · Santiago, Chile
 $ whoami
 ```
 
-At **Mallplaza**, I build AI tools for teams across **37 shopping centers in Chile, Peru and Colombia**.
-I work on visitor forecasts, document review and the AI portal that teams use to query their data.
-Since August 2026, I’ve also built geospatial models for 657 assets across four countries.
+<!-- BEGIN:about -->
+I build production AI platforms for retail and financial services. I started in computational physics, simulating quantum systems on GPUs.
+<!-- END:about -->
 
-At **Cerberus Soluciones**, I work on a different question: what can a system establish from
-the data it has? A portfolio valuation should flag a missing price. A regulatory answer should
-point to a source the reviewer can open.
+- **<!-- BEGIN:metric-agents -->35+<!-- END:metric-agents --> production AI agents** shipped across my career.
+- **<!-- BEGIN:metric-rows -->2.19B<!-- END:metric-rows --> rows** used for footfall forecasting.
+- **<!-- BEGIN:metric-malls -->45<!-- END:metric-malls --> shopping centers** in Mallplaza’s current footprint across Chile, Peru and Colombia.
 
-I started in computational physics, simulating quantum systems with CUDA. My thesis received
-the Faculty of Sciences’ Best Final Project award. I still publish reproducible experiments in
-[Qutrit Open Problems](https://github.com/l0rdbarcsacs/qutrit-open-problems).
+<sub>Portfolio evidence reviewed <!-- BEGIN:reviewed -->2026-12-14<!-- END:reviewed -->.</sub>
 
 ---
 
-## Selected systems
+## Selected work
 
-<table>
-<tr><td width="50%" valign="top">
+### <!-- BEGIN:case-maia -->[How did we cut concurrent BI latency inside an AI portal?](https://jose.cerberus.cl/work/maia/)<!-- END:case-maia -->
 
-### Mallplaza · Footfall forecasts
-I used LightGBM to forecast visitor counts across the 10th to 90th percentiles. The flagship
-forecast reached **9.49% WAPE**. The false-alert rate fell **from 54% to 5.2%**.
+I led post-handoff delivery of Mallplaza’s enterprise AI portal and isolated agent services on
+Cloud Run. With Polars, p50 latency for concurrent BI sessions fell from **<!-- BEGIN:baseline-bi -->29.6 s<!-- END:baseline-bi --> to <!-- BEGIN:metric-bi -->57.7 ms<!-- END:metric-bi -->**.
 
-`BigQuery` `LightGBM` `Python`
+### <!-- BEGIN:case-forecasting -->[How do footfall forecasts become useful alerts?](https://jose.cerberus.cl/work/forecasting/)<!-- END:case-forecasting -->
 
-</td><td width="50%" valign="top">
+I used LightGBM to forecast visitor counts across the 10th to 90th percentiles. The flagship forecast
+reached **<!-- BEGIN:metric-wape -->9.49%<!-- END:metric-wape --> WAPE**; the false-alert rate fell from **<!-- BEGIN:baseline-alerts -->54%<!-- END:baseline-alerts --> to <!-- BEGIN:metric-alerts -->5.2%<!-- END:metric-alerts -->**.
 
-### Mallplaza · AI portal
-I led delivery after handoff, isolating agent services on Cloud Run. Moving analytics to Polars
-cut median BI session latency under concurrent load **from 29.6 s to 57.7 ms**.
+### <!-- BEGIN:case-compliance -->[When should an AI refuse to answer?](https://jose.cerberus.cl/work/compliance/)<!-- END:case-compliance -->
 
-`Google ADK` `Cloud Run` `PostgreSQL 18` `Polars`
+I designed five specialist reviewers for Chilean financial regulation and helped build a copilot
+that validates citations and declines unsupported answers. The [Python SDK](https://pypi.org/project/cerberus-compliance/)
+checks for API drift against OpenAPI.
 
-</td></tr>
-<tr><td width="50%" valign="top">
+### <!-- BEGIN:case-prescience -->[What does a missing price look like?](https://jose.cerberus.cl/work/prescience/)<!-- END:case-prescience -->
 
-### [Cerberus Prescience](https://jose.cerberus.cl/work/prescience/)
 I built GPU inference and helped design the valuation API. Each price carries a timestamp and
-status. A partial valuation lists the positions it excludes rather than counting them as zero.
+status. A partial valuation lists the positions it excludes rather than treating missing prices as zero.
 
-`Python` `FastAPI` `TimescaleDB` `Chronos-2` `MCP`
+## Engineering
 
-</td><td width="50%" valign="top">
+- **<!-- BEGIN:case-document-ai -->[What can AI check in a construction document?](https://jose.cerberus.cl/work/document-ai/)<!-- END:case-document-ai -->** — six document workflows for contracts, bids and CAD files.
+- **<!-- BEGIN:case-serverless-gpu -->[How do you shorten a serverless GPU cold start?](https://jose.cerberus.cl/work/serverless-gpu/)<!-- END:case-serverless-gpu -->** — a scale-to-zero ComfyUI deployment on Cloud Run GPU with a measured **<!-- BEGIN:metric-gpu -->64 s<!-- END:metric-gpu -->** cold start.
+- **<!-- BEGIN:case-market-state -->[Where should a market model stop?](https://jose.cerberus.cl/work/market-state/)<!-- END:case-market-state -->** — a Rust, CUDA and SpacetimeDB prototype that nowcasts market conditions without trading signals or order execution.
+- **Geospatial modeling** — retail-asset valuation modeling with H3 and PostGIS reached **<!-- BEGIN:metric-correlation -->0.94<!-- END:metric-correlation --> Pearson correlation** in a sales benchmark.
 
-### [Cerberus Compliance](https://jose.cerberus.cl/work/compliance/)
-I designed five specialist reviewers for Chilean financial regulation, then helped build a
-copilot that checks citations and declines unsupported answers.
-The [Python SDK](https://pypi.org/project/cerberus-compliance/) checks for API drift against OpenAPI.
-
-`Python` `FastAPI` `pgvector` `Qdrant` `LangGraph`
-
-</td></tr>
-<tr><td width="50%" valign="top">
-
-### [Market-State Engine](https://jose.cerberus.cl/work/market-state/)
-Our prototype tracks **84 instruments**. A GPU-backed LSTM and statistical filters produce a
-dashboard nowcast. The system does not generate trading signals or place orders.
-
-`Rust` `burn-cuda` `SpacetimeDB` `Astro` `LSTM`
-
-</td><td width="50%" valign="top">
-
-### Mallplaza · Document review
-I built six workflows for contracts, bids and CAD files. The construction auditor covers
-**4,690 requirements** and passed all 20 evaluation cases without inventing a citation.
-
-`Vertex AI` `Google Cloud` `Document AI`
-
-</td></tr>
-</table>
-
-<details open>
+<details>
 <summary><b>Architecture — Market-State Engine</b></summary>
 
 ```mermaid
@@ -133,7 +104,26 @@ flowchart TD
 
 ---
 
+## Research & computational physics
+
+My <!-- BEGIN:case-cuda-thesis -->[CUDA thesis](https://jose.cerberus.cl/work/cuda-thesis/)<!-- END:case-cuda-thesis --> simulated quantum systems on classical hardware
+and received the Faculty of Sciences’ Best Final Project award at Universidad de Chile.
+See <!-- BEGIN:case-qutrit -->[Qutrit geometry](https://jose.cerberus.cl/work/qutrit/)<!-- END:case-qutrit --> for reproducible experiments
+in qutrit-state geometry and quantum information.
+
+## Work with Cerberus Soluciones
+
+For AI systems, data platforms or infrastructure projects, see
+[services](https://cerberus.cl/servicios/) and [case studies](https://cerberus.cl/casos/),
+or [contact the company](https://cerberus.cl/contacto/) at [contacto@cerberus.cl](mailto:contacto@cerberus.cl).
+For hiring, reach me on [LinkedIn](https://www.linkedin.com/in/jose-ignacio-concha-araya/) or
+[download my CV](https://jose.cerberus.cl/cv/jose-concha-cv-en.pdf).
+
+---
+
 ## Live telemetry
+
+GitHub contributions in the past year: <!-- BEGIN:commits -->5.5k<!-- END:commits -->
 
 <!-- BEGIN:stats -->
 > Regenerated daily from the GitHub API, private repositories included in aggregate.
@@ -169,8 +159,8 @@ I use these machines for local development, model serving and GPU experiments.
 
 ## Writing
 
-Long-form essays on AI governance, ontological auditing and infrastructure. Published in
-Spanish at [jose.cerberus.cl](https://jose.cerberus.cl).
+Essays on AI governance, model training and infrastructure, with English summaries of
+Spanish articles in the [writing archive](https://jose.cerberus.cl/?plain=1#blog-h).
 
 <!-- BEGIN:writing -->
 - **[Mythos, Roko y la zona ciega: el test epistémico que le hice a HAL 9000-CS](https://jose.cerberus.cl/blog/mythos-roko-test-epistemico/)** · <sub>2026-05-06</sub>
@@ -194,7 +184,7 @@ above in orbit. Static by construction, data baked from the API at deploy time.
 with a CRT desktop, a 3D desk view and a [plain-text edition](https://jose.cerberus.cl/?plain=1).
 
 <!-- BEGIN:footer -->
-<sub>Regenerated Dec 14, 2026, 8:20 a.m. · Santiago, Chile · every panel on this page is produced by a workflow in this repository</sub>
+<sub>Regenerated Dec 14, 2026, 11:45 a.m. · Santiago, Chile · every panel on this page is produced by a workflow in this repository</sub>
 <!-- END:footer -->
 
 </div>

@@ -1,8 +1,6 @@
 #!/usr/bin/env node
-/* Fills the generated sections of README.tpl.md and writes README.md.
-   Sections: writing (RSS), contrib3d (image embed), commits and stats (live
-   contribution counts), footer (generation timestamp). Everything else is
-   hand-written prose.
+/* Fills README.tpl.md with the public portfolio snapshot, live telemetry and
+   writing feed, then writes README.md. The template owns the prose.
 
    The contribution numbers are fetched rather than hard-coded on purpose: a
    README that brags about "4,776 contributions" is wrong the day after it is
@@ -11,7 +9,8 @@
 import {readFileSync, writeFileSync} from "node:fs"
 import {replaceAll} from "./sync.mjs"
 
-const FEED = "https://jose.cerberus.cl/rss.xml"
+const PORTFOLIO = "https://jose.cerberus.cl"
+const FEED = `${PORTFOLIO}/rss.xml`
 const TZ = "America/Santiago"
 const GRAPHQL = "https://api.github.com/graphql"
 
@@ -127,6 +126,18 @@ function renderWriting(posts) {
 }
 
 const tpl = readFileSync(new URL("../README.tpl.md", import.meta.url), "utf8")
+const {headline, about, roles, reviewedAt, metrics, baselines, cases} = JSON.parse(
+  readFileSync(new URL("../assets/portfolio.json", import.meta.url), "utf8"),
+)
+
+const metricSections = Object.fromEntries(
+  Object.entries(metrics).map(([id, value]) => [`metric-${id}`, esc(value)]),
+)
+const caseSections = Object.fromEntries(
+  cases.map(({id, title, shortTitle, href}) => [
+    `case-${id}`, `[${esc(id === "cuda-thesis" || id === "qutrit" ? shortTitle : title)}](${new URL(href, PORTFOLIO)})`,
+  ]),
+)
 
 let posts = []
 try {
@@ -159,7 +170,7 @@ const carryOver = name => {
   return m ? m[1] : ""
 }
 
-const commits = stats ? compact(stats.total) : carryOver("commits") || "4.7k"
+const commits = stats ? compact(stats.total) : carryOver("commits") || "Unavailable"
 
 // The whole blockquote is generated, not just the sentence inside it.
 //
@@ -179,6 +190,15 @@ const statsLine = stats
 const now = new Date().toLocaleString("en-CA", {timeZone: TZ, dateStyle: "medium", timeStyle: "short"})
 
 const out = replaceAll(tpl, {
+  headline: esc(headline),
+  about: esc(about),
+  "role-primary": esc(roles[0]),
+  "role-parallel": esc(roles[1]),
+  reviewed: esc(reviewedAt),
+  "baseline-bi": esc(baselines.bi),
+  "baseline-alerts": esc(baselines.alerts),
+  ...metricSections,
+  ...caseSections,
   commits,
   stats: statsLine,
   contrib3d: `<img src="assets/contrib/contrib-3d.svg" alt="Isometric 3D contribution matrix including private repositories" width="100%">`,

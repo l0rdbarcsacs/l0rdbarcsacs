@@ -7,7 +7,7 @@
 
    Usage: node capture.mjs [--theme dark|light] */
 
-import {mkdirSync, rmSync} from "node:fs"
+import {mkdirSync, readFileSync, rmSync} from "node:fs"
 import {chromium} from "playwright"
 import {LAUNCH, VIEWPORT, DEVICE_SCALE_FACTOR} from "./launch.mjs"
 
@@ -18,6 +18,7 @@ const arg = (name, fallback) => {
 
 const theme = arg("theme", "dark")
 const out = arg("out", `${import.meta.dirname}/frames/${theme}`)
+const portfolio = JSON.parse(readFileSync(new URL("../assets/portfolio.json", import.meta.url), "utf8"))
 
 rmSync(out, {recursive: true, force: true})
 mkdirSync(out, {recursive: true})
@@ -29,6 +30,7 @@ const errors = []
 page.on("pageerror", e => errors.push(String(e)))
 page.on("console", m => m.type() === "error" && errors.push(m.text()))
 
+await page.addInitScript(snapshot => { window.__portfolio = snapshot }, portfolio)
 await page.goto(`file://${import.meta.dirname}/index.html?theme=${theme}`)
 await page.waitForFunction("window.__ready === true", {timeout: 60_000})
 

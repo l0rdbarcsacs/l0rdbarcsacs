@@ -1,0 +1,81 @@
+{
+  "headline": "AI Engineer & Systems Architect",
+  "about": "I build production AI platforms for retail and financial services. I started in computational physics, simulating quantum systems on GPUs.",
+  "roles": [
+    "AI Engineer at Mallplaza",
+    "Co-founder & CTO at Cerberus Soluciones"
+  ],
+  "reviewedAt": "2026-12-14",
+  "metrics": {
+    "agents": "35+",
+    "rows": "2.19B",
+    "malls": "45",
+    "bi": "57.7 ms",
+    "alerts": "5.2%",
+    "gpu": "64 s",
+    "correlation": "0.94",
+    "wape": "9.49%"
+  },
+  "baselines": {
+    "bi": "29.6 s",
+    "alerts": "54%",
+    "gpu": "23 min 49 s",
+    "correlation": "0.88"
+  },
+  "cases": [
+    {
+      "id": "maia",
+      "title": "How did we cut concurrent BI latency inside an AI portal?",
+      "shortTitle": "maIA",
+      "href": "https://jose.cerberus.cl/work/maia/"
+    },
+    {
+      "id": "forecasting",
+      "title": "How do footfall forecasts become useful alerts?",
+      "shortTitle": "Forecasting",
+      "href": "https://jose.cerberus.cl/work/forecasting/"
+    },
+    {
+      "id": "compliance",
+      "title": "When should an AI refuse to answer?",
+      "shortTitle": "Compliance",
+      "href": "https://jose.cerberus.cl/work/compliance/"
+    },
+    {
+      "id": "prescience",
+      "title": "What does a missing price look like?",
+      "shortTitle": "Prescience",
+      "href": "https://jose.cerberus.cl/work/prescience/"
+    },
+    {
+      "id": "market-state",
+      "title": "Where should a market model stop?",
+      "shortTitle": "Market-state engine",
+      "href": "https://jose.cerberus.cl/work/market-state/"
+    },
+    {
+      "id": "qutrit",
+      "title": "Why isn’t a qutrit a sphere?",
+      "shortTitle": "Qutrit geometry",
+      "href": "https://jose.cerberus.cl/work/qutrit/"
+    },
+    {
+      "id": "document-ai",
+      "title": "What can AI check in a construction document?",
+      "shortTitle": "Document AI",
+      "href": "https://jose.cerberus.cl/work/document-ai/"
+    },
+    {
+      "id": "serverless-gpu",
+      "title": "How do you shorten a serverless GPU cold start?",
+      "shortTitle": "Serverless GPU",
+      "href": "https://jose.cerberus.cl/work/serverless-gpu/"
+    },
+    {
+      "id": "cuda-thesis",
+      "title": "How can a classical GPU simulate a quantum system?",
+      "shortTitle": "CUDA thesis",
+      "href": "https://jose.cerberus.cl/work/cuda-thesis/"
+    }
+  ]
+}

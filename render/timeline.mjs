@@ -24,11 +24,10 @@ function ease(x) {
 }
 
 export const BOOT_LOG = [
-  "> cerberus-os // public terminal",
-  "> loading agents: google adk · vertex ai",
-  "> footfall: bigquery · lightgbm · p10-p90",
-  "> geospatial: h3 · postgis",
-  "> market state: rust · cuda · spacetimedb",
+  "> maIA: enterprise AI portal",
+  "> footfall: probabilistic forecasts",
+  "> compliance: source-grounded review",
+  "> prescience: valuation and risk",
   "> core online.",
 ].join("\n")
 

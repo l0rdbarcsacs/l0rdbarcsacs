@@ -76,7 +76,10 @@ html[data-theme="light"] #mark{text-shadow:none}
   letter-spacing:.30em;color:var(--phos);white-space:pre}
 html[data-theme="light"] #role{color:var(--phos-bright)}
 
-#bootwrap{position:absolute;left:62px;top:216px;width:400px}
+#positions{position:absolute;left:62px;top:203px;font-size:11.5px;
+  line-height:1.55;color:var(--ink)}
+
+#bootwrap{position:absolute;left:62px;top:254px;width:400px}
 #boot{font-size:11.5px;line-height:1.62;letter-spacing:.01em;color:var(--phos-dim);
   white-space:pre;min-height:112px}
 #cursor{display:inline-block;width:7px;height:11px;background:var(--phos);
@@ -90,7 +93,8 @@ html[data-theme="light"] #role{color:var(--phos-bright)}
    whole HUD. */
 #link{position:absolute;left:62px;bottom:44px;font-size:11px;font-weight:700;
   letter-spacing:.20em;color:var(--phos);white-space:pre;opacity:.85}
-#link span{color:var(--phos-dim)}
+#link a{color:inherit;text-decoration:none}
+#link a+a{color:var(--phos-dim)}
 
 #hud{position:absolute;right:60px;bottom:38px;display:flex;gap:26px;align-items:flex-end}
 .stat{text-align:right;min-width:74px}
@@ -120,15 +124,16 @@ html[data-theme="light"] .stat b{color:var(--phos-bright);text-shadow:none}
     <div id="kicker">CERBERUS // PUBLIC TERMINAL</div>
     <div id="mark">CERBERUS</div>
     <div id="rule"></div>
-    <div id="role">AI ENGINEER &amp; SYSTEMS ARCHITECT</div>
+    <div id="role"></div>
+    <div id="positions"></div>
     <div id="bootwrap"><div id="boot"></div></div>
     <div id="place">SANTIAGO ▪ CL</div>
-    <div id="link">▸ jose.cerberus.cl<span>   ▸ cerberus.cl</span></div>
+    <div id="link"><a href="https://jose.cerberus.cl">▸ Portfolio</a>   <a href="https://cerberus.cl/servicios/">▸ Work with Cerberus</a></div>
     <div id="hud">
-      <div class="stat"><b>35+</b><i>AI AGENTS SHIPPED</i></div>
-      <div class="stat"><b>37</b><i>SHOPPING CENTERS</i></div>
-      <div class="stat"><b>2.19B</b><i>FORECAST INPUT ROWS</i></div>
-      <div class="stat"><b>84</b><i>INSTRUMENTS TRACKED</i></div>
+      <div class="stat"><b data-metric="bi"></b><i>CONCURRENT BI P50</i></div>
+      <div class="stat"><b data-metric="agents"></b><i>PRODUCTION AI AGENTS</i></div>
+      <div class="stat"><b data-metric="rows"></b><i>FORECAST INPUT ROWS</i></div>
+      <div class="stat"><b data-metric="malls"></b><i>MALLPLAZA SHOPPING CENTERS</i></div>
     </div>
   </div>
   <div id="scan"></div>
@@ -141,6 +146,23 @@ import {paletteFor} from "./scene/palette.mjs"
 
 const theme = new URLSearchParams(location.search).get("theme") === "light" ? "light" : "dark"
 document.documentElement.dataset.theme = theme
+
+// Capture injects the same snapshot the README uses; served previews load it
+// directly rather than depending on Playwright's file-URL setup.
+const portfolio = window.__portfolio ?? await fetch("../assets/portfolio.json").then(response => {
+  if (!response.ok) throw new Error(`Portfolio snapshot: HTTP ${response.status}`)
+  return response.json()
+})
+document.querySelector("#role").textContent = portfolio.headline.toUpperCase()
+
+const positions = document.querySelector("#positions")
+for (const role of portfolio.roles) {
+  const line = document.createElement("div")
+  line.textContent = role
+  positions.append(line)
+}
+for (const value of document.querySelectorAll("[data-metric]"))
+  value.textContent = portfolio.metrics[value.dataset.metric]
 
 const canvas = document.querySelector("canvas")
 const dpr = window.devicePixelRatio || 1
