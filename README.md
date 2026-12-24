@@ -182,7 +182,7 @@ above in orbit. Static by construction, data baked from the API at deploy time.
 with a CRT desktop, a 3D desk view and a [plain-text edition](https://jose.cerberus.cl/?plain=1).
 
 <!-- BEGIN:footer -->
-<sub>Regenerated Dec 23, 2026, 10:45 a.m. · Santiago, Chile · every panel on this page is produced by a workflow in this repository</sub>
+<sub>Regenerated Dec 24, 2026, 10:50 a.m. · Santiago, Chile · every panel on this page is produced by a workflow in this repository</sub>
 <!-- END:footer -->
 
 </div>
