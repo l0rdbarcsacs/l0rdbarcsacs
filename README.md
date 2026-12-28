@@ -126,7 +126,7 @@ GitHub contributions in the past year: <!-- BEGIN:commits -->5.5k<!-- END:commit
 <!-- BEGIN:stats -->
 > Regenerated daily from the GitHub API, private repositories included in aggregate.
 > **98.3% of my commits and pull requests land in private repositories** —
-> 5,344 against 95 public, across 30 closed repos. The code stays closed, the volume does not.
+> 5,330 against 94 public, across 30 closed repos. The code stays closed, the volume does not.
 <!-- END:stats -->
 
 <div align="center">
@@ -182,7 +182,7 @@ above in orbit. Static by construction, data baked from the API at deploy time.
 with a CRT desktop, a 3D desk view and a [plain-text edition](https://jose.cerberus.cl/?plain=1).
 
 <!-- BEGIN:footer -->
-<sub>Regenerated Dec 27, 2026, 10:14 a.m. · Santiago, Chile · every panel on this page is produced by a workflow in this repository</sub>
+<sub>Regenerated Dec 28, 2026, 1:35 p.m. · Santiago, Chile · every panel on this page is produced by a workflow in this repository</sub>
 <!-- END:footer -->
 
 </div>
